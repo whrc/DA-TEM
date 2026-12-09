@@ -71,32 +71,166 @@ public :: get_num_types_of_obs, get_num_quantities
 ! Integer definitions for DART QUANTITIES
                                                                               
 integer, parameter, public ::               QTY_STATE_VARIABLE =     0
-integer, parameter, public ::                  QTY_1D_INTEGRAL =     1
-integer, parameter, public ::              QTY_STATE_VAR_POWER =     2
-integer, parameter, public ::            QTY_LARGE_SCALE_STATE =     3
-integer, parameter, public ::            QTY_SMALL_SCALE_STATE =     4
-integer, parameter, public ::                 QTY_1D_PARAMETER =     5
-integer, parameter, public ::         QTY_TRACER_CONCENTRATION =     6
-integer, parameter, public ::                QTY_TRACER_SOURCE =     7
+integer, parameter, public ::                 QTY_ABSORBED_PAR =     1
+integer, parameter, public ::                QTY_AQUIFER_WATER =     2
+integer, parameter, public ::                      QTY_BIOMASS =     3
+integer, parameter, public ::       QTY_BRIGHTNESS_TEMPERATURE =     4
+integer, parameter, public ::            QTY_BUCKET_MULTIPLIER =     5
+integer, parameter, public ::                QTY_CANOPY_HEIGHT =     6
+integer, parameter, public ::           QTY_CANOPY_TEMPERATURE =     7
+integer, parameter, public ::                 QTY_CANOPY_WATER =     8
+integer, parameter, public ::                       QTY_CARBON =     9
+integer, parameter, public ::                QTY_CLAY_FRACTION =    10
+integer, parameter, public ::             QTY_DEAD_ROOT_CARBON =    11
+integer, parameter, public ::           QTY_DEAD_ROOT_NITROGEN =    12
+integer, parameter, public ::             QTY_DEAD_STEM_CARBON =    13
+integer, parameter, public ::           QTY_DEAD_STEM_NITROGEN =    14
+integer, parameter, public ::       QTY_DEEP_GROUNDWATER_LEVEL =    15
+integer, parameter, public ::                      QTY_ER_FLUX =    16
+integer, parameter, public ::                         QTY_FPAR =    17
+integer, parameter, public ::                 QTY_FPAR_DIFFUSE =    18
+integer, parameter, public ::                  QTY_FPAR_DIRECT =    19
+integer, parameter, public ::          QTY_FPAR_SHADED_DIFFUSE =    20
+integer, parameter, public ::           QTY_FPAR_SHADED_DIRECT =    21
+integer, parameter, public ::          QTY_FPAR_SUNLIT_DIFFUSE =    22
+integer, parameter, public ::           QTY_FPAR_SUNLIT_DIRECT =    23
+integer, parameter, public ::                         QTY_FPSN =    24
+integer, parameter, public ::        QTY_FRACTION_ABSORBED_PAR =    25
+integer, parameter, public ::   QTY_FRAC_PHOTO_AVAIL_RADIATION =    26
+integer, parameter, public ::                         QTY_FSIF =    27
+integer, parameter, public ::          QTY_GEOPOTENTIAL_HEIGHT =    28
+integer, parameter, public ::      QTY_GROSS_PRIMARY_PROD_FLUX =    29
+integer, parameter, public ::             QTY_GROUND_HEAT_FLUX =    30
+integer, parameter, public ::                          QTY_ICE =    31
+integer, parameter, public ::             QTY_LATENT_HEAT_FLUX =    32
+integer, parameter, public ::              QTY_LEAF_AREA_INDEX =    33
+integer, parameter, public ::                  QTY_LEAF_CARBON =    34
+integer, parameter, public ::                QTY_LEAF_NITROGEN =    35
+integer, parameter, public ::                 QTY_LIQUID_WATER =    36
+integer, parameter, public ::             QTY_LIVE_ROOT_CARBON =    37
+integer, parameter, public ::           QTY_LIVE_ROOT_NITROGEN =    38
+integer, parameter, public ::             QTY_LIVE_STEM_CARBON =    39
+integer, parameter, public ::           QTY_LIVE_STEM_NITROGEN =    40
+integer, parameter, public ::              QTY_NET_CARBON_FLUX =    41
+integer, parameter, public ::        QTY_NET_CARBON_PRODUCTION =    42
+integer, parameter, public ::        QTY_NET_PRIMARY_PROD_FLUX =    43
+integer, parameter, public ::            QTY_NEUTRON_INTENSITY =    44
+integer, parameter, public ::                     QTY_NITROGEN =    45
+integer, parameter, public ::                  QTY_PAR_DIFFUSE =    46
+integer, parameter, public ::                   QTY_PAR_DIRECT =    47
+integer, parameter, public ::    QTY_PHOTO_AVAILABLE_RADIATION =    48
+integer, parameter, public ::                    QTY_RADIATION =    49
+integer, parameter, public ::       QTY_RADIATION_NEAR_IR_DOWN =    50
+integer, parameter, public ::         QTY_RADIATION_NEAR_IR_UP =    51
+integer, parameter, public ::       QTY_RADIATION_VISIBLE_DOWN =    52
+integer, parameter, public ::         QTY_RADIATION_VISIBLE_UP =    53
+integer, parameter, public ::                  QTY_ROOT_CARBON =    54
+integer, parameter, public ::                QTY_ROOT_NITROGEN =    55
+integer, parameter, public ::             QTY_RTM_PARAMETERS_N =    56
+integer, parameter, public ::             QTY_RTM_PARAMETERS_P =    57
+integer, parameter, public ::            QTY_RUNOFF_MULTIPLIER =    58
+integer, parameter, public ::                QTY_SAND_FRACTION =    59
+integer, parameter, public ::           QTY_SENSIBLE_HEAT_FLUX =    60
+integer, parameter, public ::               QTY_SNOWCOVER_FRAC =    61
+integer, parameter, public ::                   QTY_SNOW_DEPTH =    62
+integer, parameter, public ::              QTY_SNOW_GRAIN_SIZE =    63
+integer, parameter, public ::            QTY_SNOW_MIXING_RATIO =    64
+integer, parameter, public ::         QTY_SNOW_NUMBER_CONCENTR =    65
+integer, parameter, public ::             QTY_SNOW_TEMPERATURE =    66
+integer, parameter, public ::               QTY_SNOW_THICKNESS =    67
+integer, parameter, public ::                   QTY_SNOW_WATER =    68
+integer, parameter, public ::                  QTY_SOIL_CARBON =    69
+integer, parameter, public ::                     QTY_SOIL_ICE =    70
+integer, parameter, public ::            QTY_SOIL_LIQUID_WATER =    71
+integer, parameter, public ::        QTY_SOIL_MATRIC_POTENTIAL =    72
+integer, parameter, public ::        QTY_SOIL_MINERAL_NITROGEN =    73
+integer, parameter, public ::                QTY_SOIL_MOISTURE =    74
+integer, parameter, public ::                QTY_SOIL_NITROGEN =    75
+integer, parameter, public ::        QTY_SOIL_RESPIRATION_FLUX =    76
+integer, parameter, public ::             QTY_SOIL_TEMPERATURE =    77
+integer, parameter, public ::   QTY_SOLAR_INDUCED_FLUORESCENCE =    78
+integer, parameter, public ::              QTY_STEM_AREA_INDEX =    79
+integer, parameter, public ::                  QTY_STEM_CARBON =    80
+integer, parameter, public ::                QTY_STEM_NITROGEN =    81
+integer, parameter, public ::                  QTY_STREAM_FLOW =    82
+integer, parameter, public ::                QTY_STREAM_HEIGHT =    83
+integer, parameter, public ::               QTY_SURFACE_ALBEDO =    84
+integer, parameter, public ::           QTY_SURFACE_EMISSIVITY =    85
+integer, parameter, public ::                 QTY_SURFACE_HEAD =    86
+integer, parameter, public ::             QTY_SURFACE_PRESSURE =    87
+integer, parameter, public ::               QTY_SURFACE_RUNOFF =    88
+integer, parameter, public ::                 QTY_SURFACE_TYPE =    89
+integer, parameter, public ::                  QTY_TEMPERATURE =    90
+integer, parameter, public ::          QTY_TOTAL_WATER_STORAGE =    91
+integer, parameter, public ::             QTY_UNCONFINED_WATER =    92
+integer, parameter, public ::                 QTY_UNDER_RUNOFF =    93
+integer, parameter, public ::             QTY_U_WIND_COMPONENT =    94
+integer, parameter, public ::      QTY_VEGETATED_AREA_FRACTION =    95
+integer, parameter, public ::       QTY_VEGETATION_TEMPERATURE =    96
+integer, parameter, public ::             QTY_V_WIND_COMPONENT =    97
+integer, parameter, public ::            QTY_WATER_TABLE_DEPTH =    98
                                                                               
                                                                               
-integer, parameter, public :: MAX_DEFINED_QUANTITIES =     7
+integer, parameter, public :: MAX_DEFINED_QUANTITIES =    98
                                                                               
 !---------------------------------------------------------------------------  
 !---------------------------------------------------------------------------  
                                                                               
 ! Integer definitions for DART OBS TYPES
                                                                               
-integer, parameter, public ::               RAW_STATE_VARIABLE =     1
-integer, parameter, public ::         RAW_TRACER_CONCENTRATION =     2
-integer, parameter, public ::                RAW_TRACER_SOURCE =     3
-integer, parameter, public ::            RAW_STATE_1D_INTEGRAL =     4
-integer, parameter, public ::              RAW_STATE_VAR_POWER =     5
-integer, parameter, public ::                LARGE_SCALE_STATE =     6
-integer, parameter, public ::                SMALL_SCALE_STATE =     7
+integer, parameter, public ::                 SOIL_TEMPERATURE =     1
+integer, parameter, public ::               LPRM_SOIL_MOISTURE =     2
+integer, parameter, public ::             SMOS_A_SOIL_MOISTURE =     3
+integer, parameter, public ::             SMOS_D_SOIL_MOISTURE =     4
+integer, parameter, public ::             SMAP_A_SOIL_MOISTURE =     5
+integer, parameter, public ::             SMAP_D_SOIL_MOISTURE =     6
+integer, parameter, public ::             SSMI_A_SOIL_MOISTURE =     7
+integer, parameter, public ::             SSMI_D_SOIL_MOISTURE =     8
+integer, parameter, public ::          AMSRE_A_SOIL_MOISTURE_X =     9
+integer, parameter, public ::          AMSRE_D_SOIL_MOISTURE_X =    10
+integer, parameter, public ::          AMSRE_A_SOIL_MOISTURE_C =    11
+integer, parameter, public ::          AMSRE_D_SOIL_MOISTURE_C =    12
+integer, parameter, public ::               TRMM_SOIL_MOISTURE =    13
+integer, parameter, public ::          WINDSAT_SOIL_MOISTURE_X =    14
+integer, parameter, public ::          WINDSAT_SOIL_MOISTURE_C =    15
+integer, parameter, public ::                WATER_TABLE_DEPTH =    16
+integer, parameter, public ::                    SOIL_MOISTURE =    17
+integer, parameter, public ::               LAYER_LIQUID_WATER =    18
+integer, parameter, public ::                        LAYER_ICE =    19
+integer, parameter, public ::                   SNOW_THICKNESS =    20
+integer, parameter, public ::                       SNOW_WATER =    21
+integer, parameter, public ::             MODIS_SNOWCOVER_FRAC =    22
+integer, parameter, public ::            MODIS_LEAF_AREA_INDEX =    23
+integer, parameter, public ::            GIMMS_LEAF_AREA_INDEX =    24
+integer, parameter, public ::               SP_LEAF_AREA_INDEX =    25
+integer, parameter, public ::            SOIL_MINERAL_NITROGEN =    26
+integer, parameter, public ::                       MODIS_FPAR =    27
+integer, parameter, public ::                          BIOMASS =    28
+integer, parameter, public ::                      LEAF_CARBON =    29
+integer, parameter, public ::                 LIVE_STEM_CARBON =    30
+integer, parameter, public ::                 DEAD_STEM_CARBON =    31
+integer, parameter, public ::                  LEAF_AREA_INDEX =    32
+integer, parameter, public ::                    LEAF_NITROGEN =    33
+integer, parameter, public ::            TOWER_AIR_TEMPERATURE =    34
+integer, parameter, public ::               TREE_RING_NPP_FLUX =    35
+integer, parameter, public ::           TOWER_SOIL_TEMPERATURE =    36
+integer, parameter, public ::           TOWER_U_WIND_COMPONENT =    37
+integer, parameter, public ::           TOWER_V_WIND_COMPONENT =    38
+integer, parameter, public ::           TOWER_GLOBAL_RADIATION =    39
+integer, parameter, public ::            TOWER_NET_CARBON_FLUX =    40
+integer, parameter, public ::                   SURFACE_ALBEDO =    41
+integer, parameter, public ::                         OCO2_SIF =    42
+integer, parameter, public ::                     ECOSTRESS_ET =    43
+integer, parameter, public ::                   HARMONIZED_SIF =    44
+integer, parameter, public ::            SOIL_RESPIRATION_FLUX =    45
+integer, parameter, public ::                    TOWER_ER_FLUX =    46
+integer, parameter, public ::                   TOWER_GPP_FLUX =    47
+integer, parameter, public ::           TOWER_LATENT_HEAT_FLUX =    48
+integer, parameter, public ::          TOWER_NETC_ECO_EXCHANGE =    49
+integer, parameter, public ::         TOWER_SENSIBLE_HEAT_FLUX =    50
                                                                               
                                                                               
-integer, parameter, public :: MAX_DEFINED_TYPES_OF_OBS =     7
+integer, parameter, public :: MAX_DEFINED_TYPES_OF_OBS =    50
                                                                               
 !---------------------------------------------------------------------------  
 
@@ -224,56 +358,498 @@ call check_namelist_read(iunit, io, "obs_kind_nml")
  obs_qty_info(           0 )%itemvalue(           1 ) = "basic item in a state"
                                                                               
  obs_qty_info(           1 )%index =            1
- obs_qty_info(           1 )%name = "QTY_1D_INTEGRAL"
- obs_qty_info(           1 )%nitems =            1
- obs_qty_info(           1 )%itemname(           1 ) = "desc"
- obs_qty_info(           1 )%itemvalue(           1 ) = "compute value with an integral"
+ obs_qty_info(           1 )%name = "QTY_ABSORBED_PAR"
+ obs_qty_info(           1 )%nitems =            0
                                                                               
  obs_qty_info(           2 )%index =            2
- obs_qty_info(           2 )%name = "QTY_STATE_VAR_POWER"
- obs_qty_info(           2 )%nitems =            1
- obs_qty_info(           2 )%itemname(           1 ) = "desc"
- obs_qty_info(           2 )%itemvalue(           1 ) = "raising a state value to a power"
+ obs_qty_info(           2 )%name = "QTY_AQUIFER_WATER"
+ obs_qty_info(           2 )%nitems =            0
                                                                               
  obs_qty_info(           3 )%index =            3
- obs_qty_info(           3 )%name = "QTY_LARGE_SCALE_STATE"
- obs_qty_info(           3 )%nitems =            1
- obs_qty_info(           3 )%itemname(           1 ) = "desc"
- obs_qty_info(           3 )%itemvalue(           1 ) = "state varies with large time/space scale"
+ obs_qty_info(           3 )%name = "QTY_BIOMASS"
+ obs_qty_info(           3 )%nitems =            0
                                                                               
  obs_qty_info(           4 )%index =            4
- obs_qty_info(           4 )%name = "QTY_SMALL_SCALE_STATE"
- obs_qty_info(           4 )%nitems =            1
- obs_qty_info(           4 )%itemname(           1 ) = "desc"
- obs_qty_info(           4 )%itemvalue(           1 ) = "state varies with small time/space scale"
+ obs_qty_info(           4 )%name = "QTY_BRIGHTNESS_TEMPERATURE"
+ obs_qty_info(           4 )%nitems =            0
                                                                               
  obs_qty_info(           5 )%index =            5
- obs_qty_info(           5 )%name = "QTY_1D_PARAMETER"
+ obs_qty_info(           5 )%name = "QTY_BUCKET_MULTIPLIER"
  obs_qty_info(           5 )%nitems =            0
                                                                               
  obs_qty_info(           6 )%index =            6
- obs_qty_info(           6 )%name = "QTY_TRACER_CONCENTRATION"
+ obs_qty_info(           6 )%name = "QTY_CANOPY_HEIGHT"
  obs_qty_info(           6 )%nitems =            0
                                                                               
  obs_qty_info(           7 )%index =            7
- obs_qty_info(           7 )%name = "QTY_TRACER_SOURCE"
+ obs_qty_info(           7 )%name = "QTY_CANOPY_TEMPERATURE"
  obs_qty_info(           7 )%nitems =            0
                                                                               
+ obs_qty_info(           8 )%index =            8
+ obs_qty_info(           8 )%name = "QTY_CANOPY_WATER"
+ obs_qty_info(           8 )%nitems =            0
                                                                               
-obs_type_info(    1) = obs_type_type(RAW_STATE_VARIABLE, &
-    'RAW_STATE_VARIABLE', QTY_STATE_VARIABLE, .false., .false., .false.)
-obs_type_info(    2) = obs_type_type(RAW_TRACER_CONCENTRATION, &
-    'RAW_TRACER_CONCENTRATION', QTY_TRACER_CONCENTRATION, .false., .false., .false.)
-obs_type_info(    3) = obs_type_type(RAW_TRACER_SOURCE, &
-    'RAW_TRACER_SOURCE', QTY_TRACER_SOURCE, .false., .false., .false.)
-obs_type_info(    4) = obs_type_type(RAW_STATE_1D_INTEGRAL, &
-    'RAW_STATE_1D_INTEGRAL', QTY_1D_INTEGRAL, .false., .false., .false.)
-obs_type_info(    5) = obs_type_type(RAW_STATE_VAR_POWER, &
-    'RAW_STATE_VAR_POWER', QTY_STATE_VAR_POWER, .false., .false., .false.)
-obs_type_info(    6) = obs_type_type(LARGE_SCALE_STATE, &
-    'LARGE_SCALE_STATE', QTY_LARGE_SCALE_STATE, .false., .false., .false.)
-obs_type_info(    7) = obs_type_type(SMALL_SCALE_STATE, &
-    'SMALL_SCALE_STATE', QTY_SMALL_SCALE_STATE, .false., .false., .false.)
+ obs_qty_info(           9 )%index =            9
+ obs_qty_info(           9 )%name = "QTY_CARBON"
+ obs_qty_info(           9 )%nitems =            0
+                                                                              
+ obs_qty_info(          10 )%index =           10
+ obs_qty_info(          10 )%name = "QTY_CLAY_FRACTION"
+ obs_qty_info(          10 )%nitems =            0
+                                                                              
+ obs_qty_info(          11 )%index =           11
+ obs_qty_info(          11 )%name = "QTY_DEAD_ROOT_CARBON"
+ obs_qty_info(          11 )%nitems =            0
+                                                                              
+ obs_qty_info(          12 )%index =           12
+ obs_qty_info(          12 )%name = "QTY_DEAD_ROOT_NITROGEN"
+ obs_qty_info(          12 )%nitems =            0
+                                                                              
+ obs_qty_info(          13 )%index =           13
+ obs_qty_info(          13 )%name = "QTY_DEAD_STEM_CARBON"
+ obs_qty_info(          13 )%nitems =            0
+                                                                              
+ obs_qty_info(          14 )%index =           14
+ obs_qty_info(          14 )%name = "QTY_DEAD_STEM_NITROGEN"
+ obs_qty_info(          14 )%nitems =            0
+                                                                              
+ obs_qty_info(          15 )%index =           15
+ obs_qty_info(          15 )%name = "QTY_DEEP_GROUNDWATER_LEVEL"
+ obs_qty_info(          15 )%nitems =            0
+                                                                              
+ obs_qty_info(          16 )%index =           16
+ obs_qty_info(          16 )%name = "QTY_ER_FLUX"
+ obs_qty_info(          16 )%nitems =            0
+                                                                              
+ obs_qty_info(          17 )%index =           17
+ obs_qty_info(          17 )%name = "QTY_FPAR"
+ obs_qty_info(          17 )%nitems =            0
+                                                                              
+ obs_qty_info(          18 )%index =           18
+ obs_qty_info(          18 )%name = "QTY_FPAR_DIFFUSE"
+ obs_qty_info(          18 )%nitems =            0
+                                                                              
+ obs_qty_info(          19 )%index =           19
+ obs_qty_info(          19 )%name = "QTY_FPAR_DIRECT"
+ obs_qty_info(          19 )%nitems =            0
+                                                                              
+ obs_qty_info(          20 )%index =           20
+ obs_qty_info(          20 )%name = "QTY_FPAR_SHADED_DIFFUSE"
+ obs_qty_info(          20 )%nitems =            0
+                                                                              
+ obs_qty_info(          21 )%index =           21
+ obs_qty_info(          21 )%name = "QTY_FPAR_SHADED_DIRECT"
+ obs_qty_info(          21 )%nitems =            0
+                                                                              
+ obs_qty_info(          22 )%index =           22
+ obs_qty_info(          22 )%name = "QTY_FPAR_SUNLIT_DIFFUSE"
+ obs_qty_info(          22 )%nitems =            0
+                                                                              
+ obs_qty_info(          23 )%index =           23
+ obs_qty_info(          23 )%name = "QTY_FPAR_SUNLIT_DIRECT"
+ obs_qty_info(          23 )%nitems =            0
+                                                                              
+ obs_qty_info(          24 )%index =           24
+ obs_qty_info(          24 )%name = "QTY_FPSN"
+ obs_qty_info(          24 )%nitems =            0
+                                                                              
+ obs_qty_info(          25 )%index =           25
+ obs_qty_info(          25 )%name = "QTY_FRACTION_ABSORBED_PAR"
+ obs_qty_info(          25 )%nitems =            0
+                                                                              
+ obs_qty_info(          26 )%index =           26
+ obs_qty_info(          26 )%name = "QTY_FRAC_PHOTO_AVAIL_RADIATION"
+ obs_qty_info(          26 )%nitems =            0
+                                                                              
+ obs_qty_info(          27 )%index =           27
+ obs_qty_info(          27 )%name = "QTY_FSIF"
+ obs_qty_info(          27 )%nitems =            0
+                                                                              
+ obs_qty_info(          28 )%index =           28
+ obs_qty_info(          28 )%name = "QTY_GEOPOTENTIAL_HEIGHT"
+ obs_qty_info(          28 )%nitems =            0
+                                                                              
+ obs_qty_info(          29 )%index =           29
+ obs_qty_info(          29 )%name = "QTY_GROSS_PRIMARY_PROD_FLUX"
+ obs_qty_info(          29 )%nitems =            0
+                                                                              
+ obs_qty_info(          30 )%index =           30
+ obs_qty_info(          30 )%name = "QTY_GROUND_HEAT_FLUX"
+ obs_qty_info(          30 )%nitems =            0
+                                                                              
+ obs_qty_info(          31 )%index =           31
+ obs_qty_info(          31 )%name = "QTY_ICE"
+ obs_qty_info(          31 )%nitems =            0
+                                                                              
+ obs_qty_info(          32 )%index =           32
+ obs_qty_info(          32 )%name = "QTY_LATENT_HEAT_FLUX"
+ obs_qty_info(          32 )%nitems =            0
+                                                                              
+ obs_qty_info(          33 )%index =           33
+ obs_qty_info(          33 )%name = "QTY_LEAF_AREA_INDEX"
+ obs_qty_info(          33 )%nitems =            0
+                                                                              
+ obs_qty_info(          34 )%index =           34
+ obs_qty_info(          34 )%name = "QTY_LEAF_CARBON"
+ obs_qty_info(          34 )%nitems =            0
+                                                                              
+ obs_qty_info(          35 )%index =           35
+ obs_qty_info(          35 )%name = "QTY_LEAF_NITROGEN"
+ obs_qty_info(          35 )%nitems =            0
+                                                                              
+ obs_qty_info(          36 )%index =           36
+ obs_qty_info(          36 )%name = "QTY_LIQUID_WATER"
+ obs_qty_info(          36 )%nitems =            0
+                                                                              
+ obs_qty_info(          37 )%index =           37
+ obs_qty_info(          37 )%name = "QTY_LIVE_ROOT_CARBON"
+ obs_qty_info(          37 )%nitems =            0
+                                                                              
+ obs_qty_info(          38 )%index =           38
+ obs_qty_info(          38 )%name = "QTY_LIVE_ROOT_NITROGEN"
+ obs_qty_info(          38 )%nitems =            0
+                                                                              
+ obs_qty_info(          39 )%index =           39
+ obs_qty_info(          39 )%name = "QTY_LIVE_STEM_CARBON"
+ obs_qty_info(          39 )%nitems =            0
+                                                                              
+ obs_qty_info(          40 )%index =           40
+ obs_qty_info(          40 )%name = "QTY_LIVE_STEM_NITROGEN"
+ obs_qty_info(          40 )%nitems =            0
+                                                                              
+ obs_qty_info(          41 )%index =           41
+ obs_qty_info(          41 )%name = "QTY_NET_CARBON_FLUX"
+ obs_qty_info(          41 )%nitems =            0
+                                                                              
+ obs_qty_info(          42 )%index =           42
+ obs_qty_info(          42 )%name = "QTY_NET_CARBON_PRODUCTION"
+ obs_qty_info(          42 )%nitems =            0
+                                                                              
+ obs_qty_info(          43 )%index =           43
+ obs_qty_info(          43 )%name = "QTY_NET_PRIMARY_PROD_FLUX"
+ obs_qty_info(          43 )%nitems =            0
+                                                                              
+ obs_qty_info(          44 )%index =           44
+ obs_qty_info(          44 )%name = "QTY_NEUTRON_INTENSITY"
+ obs_qty_info(          44 )%nitems =            0
+                                                                              
+ obs_qty_info(          45 )%index =           45
+ obs_qty_info(          45 )%name = "QTY_NITROGEN"
+ obs_qty_info(          45 )%nitems =            0
+                                                                              
+ obs_qty_info(          46 )%index =           46
+ obs_qty_info(          46 )%name = "QTY_PAR_DIFFUSE"
+ obs_qty_info(          46 )%nitems =            0
+                                                                              
+ obs_qty_info(          47 )%index =           47
+ obs_qty_info(          47 )%name = "QTY_PAR_DIRECT"
+ obs_qty_info(          47 )%nitems =            0
+                                                                              
+ obs_qty_info(          48 )%index =           48
+ obs_qty_info(          48 )%name = "QTY_PHOTO_AVAILABLE_RADIATION"
+ obs_qty_info(          48 )%nitems =            0
+                                                                              
+ obs_qty_info(          49 )%index =           49
+ obs_qty_info(          49 )%name = "QTY_RADIATION"
+ obs_qty_info(          49 )%nitems =            0
+                                                                              
+ obs_qty_info(          50 )%index =           50
+ obs_qty_info(          50 )%name = "QTY_RADIATION_NEAR_IR_DOWN"
+ obs_qty_info(          50 )%nitems =            0
+                                                                              
+ obs_qty_info(          51 )%index =           51
+ obs_qty_info(          51 )%name = "QTY_RADIATION_NEAR_IR_UP"
+ obs_qty_info(          51 )%nitems =            0
+                                                                              
+ obs_qty_info(          52 )%index =           52
+ obs_qty_info(          52 )%name = "QTY_RADIATION_VISIBLE_DOWN"
+ obs_qty_info(          52 )%nitems =            0
+                                                                              
+ obs_qty_info(          53 )%index =           53
+ obs_qty_info(          53 )%name = "QTY_RADIATION_VISIBLE_UP"
+ obs_qty_info(          53 )%nitems =            0
+                                                                              
+ obs_qty_info(          54 )%index =           54
+ obs_qty_info(          54 )%name = "QTY_ROOT_CARBON"
+ obs_qty_info(          54 )%nitems =            0
+                                                                              
+ obs_qty_info(          55 )%index =           55
+ obs_qty_info(          55 )%name = "QTY_ROOT_NITROGEN"
+ obs_qty_info(          55 )%nitems =            0
+                                                                              
+ obs_qty_info(          56 )%index =           56
+ obs_qty_info(          56 )%name = "QTY_RTM_PARAMETERS_N"
+ obs_qty_info(          56 )%nitems =            0
+                                                                              
+ obs_qty_info(          57 )%index =           57
+ obs_qty_info(          57 )%name = "QTY_RTM_PARAMETERS_P"
+ obs_qty_info(          57 )%nitems =            0
+                                                                              
+ obs_qty_info(          58 )%index =           58
+ obs_qty_info(          58 )%name = "QTY_RUNOFF_MULTIPLIER"
+ obs_qty_info(          58 )%nitems =            0
+                                                                              
+ obs_qty_info(          59 )%index =           59
+ obs_qty_info(          59 )%name = "QTY_SAND_FRACTION"
+ obs_qty_info(          59 )%nitems =            0
+                                                                              
+ obs_qty_info(          60 )%index =           60
+ obs_qty_info(          60 )%name = "QTY_SENSIBLE_HEAT_FLUX"
+ obs_qty_info(          60 )%nitems =            0
+                                                                              
+ obs_qty_info(          61 )%index =           61
+ obs_qty_info(          61 )%name = "QTY_SNOWCOVER_FRAC"
+ obs_qty_info(          61 )%nitems =            0
+                                                                              
+ obs_qty_info(          62 )%index =           62
+ obs_qty_info(          62 )%name = "QTY_SNOW_DEPTH"
+ obs_qty_info(          62 )%nitems =            0
+                                                                              
+ obs_qty_info(          63 )%index =           63
+ obs_qty_info(          63 )%name = "QTY_SNOW_GRAIN_SIZE"
+ obs_qty_info(          63 )%nitems =            0
+                                                                              
+ obs_qty_info(          64 )%index =           64
+ obs_qty_info(          64 )%name = "QTY_SNOW_MIXING_RATIO"
+ obs_qty_info(          64 )%nitems =            0
+                                                                              
+ obs_qty_info(          65 )%index =           65
+ obs_qty_info(          65 )%name = "QTY_SNOW_NUMBER_CONCENTR"
+ obs_qty_info(          65 )%nitems =            0
+                                                                              
+ obs_qty_info(          66 )%index =           66
+ obs_qty_info(          66 )%name = "QTY_SNOW_TEMPERATURE"
+ obs_qty_info(          66 )%nitems =            0
+                                                                              
+ obs_qty_info(          67 )%index =           67
+ obs_qty_info(          67 )%name = "QTY_SNOW_THICKNESS"
+ obs_qty_info(          67 )%nitems =            0
+                                                                              
+ obs_qty_info(          68 )%index =           68
+ obs_qty_info(          68 )%name = "QTY_SNOW_WATER"
+ obs_qty_info(          68 )%nitems =            0
+                                                                              
+ obs_qty_info(          69 )%index =           69
+ obs_qty_info(          69 )%name = "QTY_SOIL_CARBON"
+ obs_qty_info(          69 )%nitems =            0
+                                                                              
+ obs_qty_info(          70 )%index =           70
+ obs_qty_info(          70 )%name = "QTY_SOIL_ICE"
+ obs_qty_info(          70 )%nitems =            0
+                                                                              
+ obs_qty_info(          71 )%index =           71
+ obs_qty_info(          71 )%name = "QTY_SOIL_LIQUID_WATER"
+ obs_qty_info(          71 )%nitems =            0
+                                                                              
+ obs_qty_info(          72 )%index =           72
+ obs_qty_info(          72 )%name = "QTY_SOIL_MATRIC_POTENTIAL"
+ obs_qty_info(          72 )%nitems =            0
+                                                                              
+ obs_qty_info(          73 )%index =           73
+ obs_qty_info(          73 )%name = "QTY_SOIL_MINERAL_NITROGEN"
+ obs_qty_info(          73 )%nitems =            0
+                                                                              
+ obs_qty_info(          74 )%index =           74
+ obs_qty_info(          74 )%name = "QTY_SOIL_MOISTURE"
+ obs_qty_info(          74 )%nitems =            0
+                                                                              
+ obs_qty_info(          75 )%index =           75
+ obs_qty_info(          75 )%name = "QTY_SOIL_NITROGEN"
+ obs_qty_info(          75 )%nitems =            0
+                                                                              
+ obs_qty_info(          76 )%index =           76
+ obs_qty_info(          76 )%name = "QTY_SOIL_RESPIRATION_FLUX"
+ obs_qty_info(          76 )%nitems =            0
+                                                                              
+ obs_qty_info(          77 )%index =           77
+ obs_qty_info(          77 )%name = "QTY_SOIL_TEMPERATURE"
+ obs_qty_info(          77 )%nitems =            0
+                                                                              
+ obs_qty_info(          78 )%index =           78
+ obs_qty_info(          78 )%name = "QTY_SOLAR_INDUCED_FLUORESCENCE"
+ obs_qty_info(          78 )%nitems =            0
+                                                                              
+ obs_qty_info(          79 )%index =           79
+ obs_qty_info(          79 )%name = "QTY_STEM_AREA_INDEX"
+ obs_qty_info(          79 )%nitems =            0
+                                                                              
+ obs_qty_info(          80 )%index =           80
+ obs_qty_info(          80 )%name = "QTY_STEM_CARBON"
+ obs_qty_info(          80 )%nitems =            0
+                                                                              
+ obs_qty_info(          81 )%index =           81
+ obs_qty_info(          81 )%name = "QTY_STEM_NITROGEN"
+ obs_qty_info(          81 )%nitems =            0
+                                                                              
+ obs_qty_info(          82 )%index =           82
+ obs_qty_info(          82 )%name = "QTY_STREAM_FLOW"
+ obs_qty_info(          82 )%nitems =            0
+                                                                              
+ obs_qty_info(          83 )%index =           83
+ obs_qty_info(          83 )%name = "QTY_STREAM_HEIGHT"
+ obs_qty_info(          83 )%nitems =            0
+                                                                              
+ obs_qty_info(          84 )%index =           84
+ obs_qty_info(          84 )%name = "QTY_SURFACE_ALBEDO"
+ obs_qty_info(          84 )%nitems =            0
+                                                                              
+ obs_qty_info(          85 )%index =           85
+ obs_qty_info(          85 )%name = "QTY_SURFACE_EMISSIVITY"
+ obs_qty_info(          85 )%nitems =            0
+                                                                              
+ obs_qty_info(          86 )%index =           86
+ obs_qty_info(          86 )%name = "QTY_SURFACE_HEAD"
+ obs_qty_info(          86 )%nitems =            0
+                                                                              
+ obs_qty_info(          87 )%index =           87
+ obs_qty_info(          87 )%name = "QTY_SURFACE_PRESSURE"
+ obs_qty_info(          87 )%nitems =            0
+                                                                              
+ obs_qty_info(          88 )%index =           88
+ obs_qty_info(          88 )%name = "QTY_SURFACE_RUNOFF"
+ obs_qty_info(          88 )%nitems =            0
+                                                                              
+ obs_qty_info(          89 )%index =           89
+ obs_qty_info(          89 )%name = "QTY_SURFACE_TYPE"
+ obs_qty_info(          89 )%nitems =            0
+                                                                              
+ obs_qty_info(          90 )%index =           90
+ obs_qty_info(          90 )%name = "QTY_TEMPERATURE"
+ obs_qty_info(          90 )%nitems =            0
+                                                                              
+ obs_qty_info(          91 )%index =           91
+ obs_qty_info(          91 )%name = "QTY_TOTAL_WATER_STORAGE"
+ obs_qty_info(          91 )%nitems =            0
+                                                                              
+ obs_qty_info(          92 )%index =           92
+ obs_qty_info(          92 )%name = "QTY_UNCONFINED_WATER"
+ obs_qty_info(          92 )%nitems =            0
+                                                                              
+ obs_qty_info(          93 )%index =           93
+ obs_qty_info(          93 )%name = "QTY_UNDER_RUNOFF"
+ obs_qty_info(          93 )%nitems =            0
+                                                                              
+ obs_qty_info(          94 )%index =           94
+ obs_qty_info(          94 )%name = "QTY_U_WIND_COMPONENT"
+ obs_qty_info(          94 )%nitems =            0
+                                                                              
+ obs_qty_info(          95 )%index =           95
+ obs_qty_info(          95 )%name = "QTY_VEGETATED_AREA_FRACTION"
+ obs_qty_info(          95 )%nitems =            0
+                                                                              
+ obs_qty_info(          96 )%index =           96
+ obs_qty_info(          96 )%name = "QTY_VEGETATION_TEMPERATURE"
+ obs_qty_info(          96 )%nitems =            0
+                                                                              
+ obs_qty_info(          97 )%index =           97
+ obs_qty_info(          97 )%name = "QTY_V_WIND_COMPONENT"
+ obs_qty_info(          97 )%nitems =            0
+                                                                              
+ obs_qty_info(          98 )%index =           98
+ obs_qty_info(          98 )%name = "QTY_WATER_TABLE_DEPTH"
+ obs_qty_info(          98 )%nitems =            0
+                                                                              
+                                                                              
+obs_type_info(    1) = obs_type_type(SOIL_TEMPERATURE, &
+    'SOIL_TEMPERATURE', QTY_SOIL_TEMPERATURE, .false., .false., .false.)
+obs_type_info(    2) = obs_type_type(LPRM_SOIL_MOISTURE, &
+    'LPRM_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    3) = obs_type_type(SMOS_A_SOIL_MOISTURE, &
+    'SMOS_A_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    4) = obs_type_type(SMOS_D_SOIL_MOISTURE, &
+    'SMOS_D_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    5) = obs_type_type(SMAP_A_SOIL_MOISTURE, &
+    'SMAP_A_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    6) = obs_type_type(SMAP_D_SOIL_MOISTURE, &
+    'SMAP_D_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    7) = obs_type_type(SSMI_A_SOIL_MOISTURE, &
+    'SSMI_A_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    8) = obs_type_type(SSMI_D_SOIL_MOISTURE, &
+    'SSMI_D_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(    9) = obs_type_type(AMSRE_A_SOIL_MOISTURE_X, &
+    'AMSRE_A_SOIL_MOISTURE_X', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   10) = obs_type_type(AMSRE_D_SOIL_MOISTURE_X, &
+    'AMSRE_D_SOIL_MOISTURE_X', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   11) = obs_type_type(AMSRE_A_SOIL_MOISTURE_C, &
+    'AMSRE_A_SOIL_MOISTURE_C', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   12) = obs_type_type(AMSRE_D_SOIL_MOISTURE_C, &
+    'AMSRE_D_SOIL_MOISTURE_C', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   13) = obs_type_type(TRMM_SOIL_MOISTURE, &
+    'TRMM_SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   14) = obs_type_type(WINDSAT_SOIL_MOISTURE_X, &
+    'WINDSAT_SOIL_MOISTURE_X', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   15) = obs_type_type(WINDSAT_SOIL_MOISTURE_C, &
+    'WINDSAT_SOIL_MOISTURE_C', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   16) = obs_type_type(WATER_TABLE_DEPTH, &
+    'WATER_TABLE_DEPTH', QTY_WATER_TABLE_DEPTH, .false., .false., .false.)
+obs_type_info(   17) = obs_type_type(SOIL_MOISTURE, &
+    'SOIL_MOISTURE', QTY_SOIL_MOISTURE, .false., .false., .false.)
+obs_type_info(   18) = obs_type_type(LAYER_LIQUID_WATER, &
+    'LAYER_LIQUID_WATER', QTY_SOIL_LIQUID_WATER, .false., .false., .false.)
+obs_type_info(   19) = obs_type_type(LAYER_ICE, &
+    'LAYER_ICE', QTY_SOIL_ICE, .false., .false., .false.)
+obs_type_info(   20) = obs_type_type(SNOW_THICKNESS, &
+    'SNOW_THICKNESS', QTY_SNOW_THICKNESS, .false., .false., .false.)
+obs_type_info(   21) = obs_type_type(SNOW_WATER, &
+    'SNOW_WATER', QTY_SNOW_WATER, .false., .false., .false.)
+obs_type_info(   22) = obs_type_type(MODIS_SNOWCOVER_FRAC, &
+    'MODIS_SNOWCOVER_FRAC', QTY_SNOWCOVER_FRAC, .false., .false., .false.)
+obs_type_info(   23) = obs_type_type(MODIS_LEAF_AREA_INDEX, &
+    'MODIS_LEAF_AREA_INDEX', QTY_LEAF_AREA_INDEX, .false., .false., .false.)
+obs_type_info(   24) = obs_type_type(GIMMS_LEAF_AREA_INDEX, &
+    'GIMMS_LEAF_AREA_INDEX', QTY_LEAF_AREA_INDEX, .false., .false., .false.)
+obs_type_info(   25) = obs_type_type(SP_LEAF_AREA_INDEX, &
+    'SP_LEAF_AREA_INDEX', QTY_LEAF_AREA_INDEX, .false., .false., .false.)
+obs_type_info(   26) = obs_type_type(SOIL_MINERAL_NITROGEN, &
+    'SOIL_MINERAL_NITROGEN', QTY_SOIL_MINERAL_NITROGEN, .false., .false., .false.)
+obs_type_info(   27) = obs_type_type(MODIS_FPAR, &
+    'MODIS_FPAR', QTY_FRACTION_ABSORBED_PAR, .false., .false., .false.)
+obs_type_info(   28) = obs_type_type(BIOMASS, &
+    'BIOMASS', QTY_BIOMASS, .false., .false., .false.)
+obs_type_info(   29) = obs_type_type(LEAF_CARBON, &
+    'LEAF_CARBON', QTY_LEAF_CARBON, .false., .false., .false.)
+obs_type_info(   30) = obs_type_type(LIVE_STEM_CARBON, &
+    'LIVE_STEM_CARBON', QTY_LIVE_STEM_CARBON, .false., .false., .false.)
+obs_type_info(   31) = obs_type_type(DEAD_STEM_CARBON, &
+    'DEAD_STEM_CARBON', QTY_DEAD_STEM_CARBON, .false., .false., .false.)
+obs_type_info(   32) = obs_type_type(LEAF_AREA_INDEX, &
+    'LEAF_AREA_INDEX', QTY_LEAF_AREA_INDEX, .false., .false., .false.)
+obs_type_info(   33) = obs_type_type(LEAF_NITROGEN, &
+    'LEAF_NITROGEN', QTY_LEAF_NITROGEN, .false., .false., .false.)
+obs_type_info(   34) = obs_type_type(TOWER_AIR_TEMPERATURE, &
+    'TOWER_AIR_TEMPERATURE', QTY_TEMPERATURE, .false., .false., .false.)
+obs_type_info(   35) = obs_type_type(TREE_RING_NPP_FLUX, &
+    'TREE_RING_NPP_FLUX', QTY_NET_PRIMARY_PROD_FLUX, .false., .false., .false.)
+obs_type_info(   36) = obs_type_type(TOWER_SOIL_TEMPERATURE, &
+    'TOWER_SOIL_TEMPERATURE', QTY_TEMPERATURE, .false., .false., .false.)
+obs_type_info(   37) = obs_type_type(TOWER_U_WIND_COMPONENT, &
+    'TOWER_U_WIND_COMPONENT', QTY_U_WIND_COMPONENT, .false., .false., .false.)
+obs_type_info(   38) = obs_type_type(TOWER_V_WIND_COMPONENT, &
+    'TOWER_V_WIND_COMPONENT', QTY_V_WIND_COMPONENT, .false., .false., .false.)
+obs_type_info(   39) = obs_type_type(TOWER_GLOBAL_RADIATION, &
+    'TOWER_GLOBAL_RADIATION', QTY_RADIATION, .false., .false., .false.)
+obs_type_info(   40) = obs_type_type(TOWER_NET_CARBON_FLUX, &
+    'TOWER_NET_CARBON_FLUX', QTY_NET_CARBON_FLUX, .false., .false., .false.)
+obs_type_info(   41) = obs_type_type(SURFACE_ALBEDO, &
+    'SURFACE_ALBEDO', QTY_SURFACE_ALBEDO, .false., .false., .false.)
+obs_type_info(   42) = obs_type_type(OCO2_SIF, &
+    'OCO2_SIF', QTY_SOLAR_INDUCED_FLUORESCENCE, .false., .false., .false.)
+obs_type_info(   43) = obs_type_type(ECOSTRESS_ET, &
+    'ECOSTRESS_ET', QTY_LATENT_HEAT_FLUX, .false., .false., .false.)
+obs_type_info(   44) = obs_type_type(HARMONIZED_SIF, &
+    'HARMONIZED_SIF', QTY_SOLAR_INDUCED_FLUORESCENCE, .false., .false., .false.)
+obs_type_info(   45) = obs_type_type(SOIL_RESPIRATION_FLUX, &
+    'SOIL_RESPIRATION_FLUX', QTY_SOIL_RESPIRATION_FLUX, .false., .false., .false.)
+obs_type_info(   46) = obs_type_type(TOWER_ER_FLUX, &
+    'TOWER_ER_FLUX', QTY_ER_FLUX, .false., .false., .false.)
+obs_type_info(   47) = obs_type_type(TOWER_GPP_FLUX, &
+    'TOWER_GPP_FLUX', QTY_GROSS_PRIMARY_PROD_FLUX, .false., .false., .false.)
+obs_type_info(   48) = obs_type_type(TOWER_LATENT_HEAT_FLUX, &
+    'TOWER_LATENT_HEAT_FLUX', QTY_LATENT_HEAT_FLUX, .false., .false., .false.)
+obs_type_info(   49) = obs_type_type(TOWER_NETC_ECO_EXCHANGE, &
+    'TOWER_NETC_ECO_EXCHANGE', QTY_NET_CARBON_PRODUCTION, .false., .false., .false.)
+obs_type_info(   50) = obs_type_type(TOWER_SENSIBLE_HEAT_FLUX, &
+    'TOWER_SENSIBLE_HEAT_FLUX', QTY_SENSIBLE_HEAT_FLUX, .false., .false., .false.)
                                                                               
 
 ! Default for all obs is to not assimilate or evaluate.

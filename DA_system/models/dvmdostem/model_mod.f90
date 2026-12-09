@@ -55,7 +55,11 @@ use         obs_kind_mod,  only : QTY_STATE_VARIABLE,             &
 !                                  QTY_SOLAR_INDUCED_FLUORESCENCE, &
                                   QTY_LEAF_AREA_INDEX,            &
                                   QTY_LEAF_CARBON,                &
-                                  QTY_STEM_CARBON,                &                     
+                                  QTY_STEM_CARBON,                &
+                                  QTY_ROOT_CARBON,                &  
+                                  QTY_LEAF_NITROGEN,              &
+                                  QTY_ROOT_NITROGEN,              &
+                                  QTY_STEM_NITROGEN,              &         
                                   QTY_GROSS_PRIMARY_PROD_FLUX,    &
                                   get_index_for_quantity,         &
                                   get_name_for_quantity
@@ -194,7 +198,7 @@ integer :: nlat     = -1  ! number of latitude
 real(r8), allocatable ::  lon(:,:)             ! used grid longitude
 real(r8), allocatable ::  lat(:,:)             ! used grid latitude
 real(r8), allocatable ::  level(:)             ! depth distributed to 1D state vector
-real(r8), allocatable ::  depth(:,:,:)         ! depth, additionally calculate from DZsoil
+real(r8), allocatable ::  depth(:,:,:)         ! depth, additionally calculate from soil layer thickness
 integer,  allocatable ::  run(:,:) 
 integer,  allocatable ::  gridnlev(:,:)        ! nlev for each gridcell (X, Y) 
 integer,  allocatable ::  xindx(:), yindx(:)   ! indx for lon and lat
@@ -340,7 +344,7 @@ do ivar = 1, get_num_variables(dom_restart)
 
    
    ! Get gridcell weighting (varwt_pft) for each variable with pft dimension 
-   if ( trim(dimnames(1)) == 'pft') then   
+   if ( trim(dimnames(3)) == 'pft') then   
         !! Here we assumes the variable with pft dimensions are all rank = 3
         if (.not. pft_dim)then
           allocate(varwt_pft(dimlens(1), dimlens(2), dimlens(3)))   
@@ -405,17 +409,17 @@ endif
 
 ! here the input indx is the starting point of the variable in the state vector
 ! so we don't need to initialize it from zero
-SELECT CASE ( trim(dim_name(1)) )
+SELECT CASE ( trim(dim_name(3)) )
    CASE ("pft")
       write(*,*) " Dimension with PFTs"
       ! For dimension of PFTs, calculate "areafrac_pft" 
-      do i = 1, dim_length(3) ! loop Y
-        do j = 1, dim_length(2) ! loop X
-           do k = 1, dim_length(1) !loop pft
+      do i = 1, dim_length(1) ! loop X
+        do j = 1, dim_length(2) ! loop Y
+           do k = 1, dim_length(3) ! loop pft
               level(indx) = 0.0  ! at surface
-              xindx(indx) = j
-              yindx(indx) = i
-              areafrac_pft(indx) = varwt_pft(k, j, i)
+              xindx(indx) = i
+              yindx(indx) = j
+              areafrac_pft(indx) = varwt_pft(i,j,k)
               indx = indx + 1
            enddo
         enddo
@@ -423,12 +427,12 @@ SELECT CASE ( trim(dim_name(1)) )
       
    CASE ("soillayer")
       write(*,*) " Dimension with vertical soil layer"
-      do i = 1, dim_length(3) ! loop Y
-         do j = 1, dim_length(2) ! loop X
-            do k = 1, dim_length(1) ! loop soillayer
-               level(indx) = depth(k, j, i) 
-               xindx(indx) = j
-               yindx(indx) = i
+      do i = 1, dim_length(1) ! loop X
+         do j = 1, dim_length(2) ! loop Y
+            do k = 1, dim_length(3) ! loop soillayer
+               level(indx) = depth(i, j, k) 
+               xindx(indx) = i
+               yindx(indx) = j
                areafrac_pft(indx) = 1
                indx = indx + 1
            enddo
@@ -437,7 +441,7 @@ SELECT CASE ( trim(dim_name(1)) )
 
 
    CASE DEFAULT
-      write(*,*)'unsupported vertical dimension name "'//trim(dim_name(1))//'"'
+      write(*,*)'unsupported vertical dimension name "'//trim(dim_name(3))//'"'
            
 END SELECT
 
@@ -547,7 +551,8 @@ endif
 ! select interpolation method for variables
 select case( iqty )
      
-    case( QTY_LEAF_AREA_INDEX, QTY_LEAF_CARBON, QTY_STEM_CARBON ) ! 2D on grid cell 
+    case( QTY_LEAF_AREA_INDEX, QTY_LEAF_CARBON, QTY_STEM_CARBON, QTY_ROOT_CARBON, &
+          QTY_LEAF_NITROGEN, QTY_STEM_NITROGEN, QTY_ROOT_NITROGEN ) ! 2D on grid cell 
         write(*,*) '2D Grid cell interpolation'
         call compute_gridcell_value(state_handle, ens_size, location, iqty, &
                                     expected_obs, istatus) 
@@ -763,7 +768,7 @@ subroutine get_restart_dims(ncid, filename, nx, ny, npfts, nlevsoi)
  real(r8), allocatable          :: soil_thickness(:,:,:)
  real(r8)                       :: nsc
 
-
+! real(r8), allocatable          :: dzsoil_tmp(:,:,:) ! temporary Sep 26 
 
  character(len=*), parameter :: routine = 'get_restart_dims'
  logical, parameter :: debug = .true.
@@ -771,19 +776,32 @@ subroutine get_restart_dims(ncid, filename, nx, ny, npfts, nlevsoi)
  ! read in dimension
  ncid = nc_open_file_readonly(filename, routine)
 
+
  ! get dimension names & lengths
- nx = nc_get_dimension_size(ncid,'X',routine)
- ny = nc_get_dimension_size(ncid,'Y',routine)
+ nx = nc_get_dimension_size(ncid,'x',routine)
+ ny = nc_get_dimension_size(ncid,'y',routine)
  npfts = nc_get_dimension_size(ncid,'pft',routine)
  nlevsoi = nc_get_dimension_size(ncid,'soillayer',routine)
 
+ !call nc_close_file(ncid, routine) !temporary Sep 26 
+ !ncid = 0 ! temporary Sep 26
 
- allocate(soil_thickness(nlevsoi, nx, ny))
- allocate(depth(nlevsoi, nx,ny))
+
+ allocate(soil_thickness(nx, ny, nlevsoi))
+ allocate(depth(nx, ny, nlevsoi))
  allocate(gridnlev(nx, ny))
 
-! read DZsoil (thickness of soil layer)
- call nc_get_variable(ncid, 'DZsoil', soil_thickness, routine)
+
+!!! Sep 26 CCC: temporary testing with DZsoil in restart file
+! ncid = nc_open_file_readonly('restart-tr.nc', routine) ! temporary Sep 26
+! allocate(dzsoil_tmp(nlevsoi, 10, 10))                  ! temporary Sep 26  
+! call nc_get_variable(ncid, 'DZsoil', dzsoil_tmp, routine) ! temporary Sep 26 
+! soil_thickness(1, 1, :)=dzsoil_tmp(:,1,1) !temporary Sep 26
+! deallocate(dzsoil_tmp)
+
+ ! read DZsoil (thickness of soil layer)
+ call nc_get_variable(ncid, 'TEM_LAYERDZ', soil_thickness, routine)
+!
 
 ! read TYPEsoil (the type of soil)
 ! call nc_get_variable(ncid, 'TYPEsoil', var, routine)
@@ -793,30 +811,30 @@ gridnlev=0
 ! calculate the depth of soil
  do i = 1, nx
     do j =1, ny
-       if(soil_thickness(1,i,j) == MISSING_R8)then
+       if(soil_thickness(i,j,1) == MISSING_R8)then
          ! unused column 
-         depth(:, i, j) = MISSING_R8
+         depth(i, j,:) = MISSING_R8
          gridnlev(i, j) = 0
        else        
           nsc = 0.0       
           do k = 1, nlevsoi             
              if(k == 1 )then
-                 depth(k, i, j)= 0.0
+                 depth(i, j, k)= 0.0
              else
-                 if (soil_thickness(k-1, i, j) /= MISSING_R8)then    
-                    nsc = nsc + soil_thickness(k-1, i, j)
-                    depth(k, i, j) = nsc
+                 if (soil_thickness(i, j, k-1) /= MISSING_R8)then    
+                    nsc = nsc + soil_thickness(i, j, k-1)
+                    depth(i, j, k) = nsc
                  else                   
-                    depth(k, i, j) = MISSING_R8   
+                    depth(i, j, k) = MISSING_R8   
                  endif                    
              endif
 
-             if(depth (k, i, j) >= 0)then
+             if(depth(i, j, k) >= 0)then
                 gridnlev(i, j) = gridnlev(i, j) + 1
              endif             
  
              if(debug)then              
-                write(*,*) " depth (k,i,j) = ", depth(k, i, j)             
+                write(*,*) " depth (i,j,k) = ", depth(i, j, k)             
              endif
           enddo
        endif  
@@ -851,6 +869,12 @@ subroutine get_grid_dims(ncid, ngrid)
 ! integer(i8), allocatable    :: run_int64(:,:)
  integer, allocatable        :: ix(:), iy(:)
 
+ real(r8), allocatable       :: runlon(:,:),runlat(:,:)          ! used grid longitude
+ integer, allocatable        :: runtmp(:,:)             ! used grid latitude
+
+
+
+
  character(len=*), parameter :: routine = 'get_grid_dims'
  logical, parameter :: debug = .true.
 
@@ -865,20 +889,54 @@ subroutine get_grid_dims(ncid, ngrid)
  !allocate(run(nxi,nyi))
  allocate(ix(nxi*nyi), iy(nxi*nyi))
 
+ !patches (Sep 9)
+ allocate(runlon(nxi,nyi))
+ allocate(runlat(nxi,nyi))
+ allocate(runtmp(nxi,nyi))
+
 ! read in data
- call nc_get_variable(ncid, 'lat', lat, routine)
- call nc_get_variable(ncid, 'lon', lon, routine)
- call nc_get_variable(ncid, 'run', run, routine)
+ call nc_get_variable(ncid, 'lat', runlat, routine)
+ call nc_get_variable(ncid, 'lon', runlon, routine)
+ call nc_get_variable(ncid, 'run', runtmp, routine)
 ! call nc_get_int_2d(ncid, 'run', run_int64)
+
+! Sep 9: patch for dimension incosistency of runmask.nc and DA_statefile
+if(nxi .eq. nx .and. nyi .eq. ny)then
+  do i = 1,nxi
+      do j=1, nyi
+        ! assume runmask.nc is the same as DA_statefile.nc grid
+        run(i,j)=runtmp(i,j)
+        lon(i,j)=runlon(i,j)
+        lat(i,j)=runlat(i,j)
+      enddo
+   enddo
+else
+
+  !! Only for trail Valley and CA case (temporarily)       
+  do i=1,nx
+    do j=1,ny
+       ! assume runmask.nc is the same as DA_statefile.nc grid
+        run(i,j)=runtmp(1,1)
+        lon(i,j)=runlon(1,1)
+        lat(i,j)=runlat(1,1)
+    enddo
+  enddo
+
+
+endif
 
 ! DART uses longitude [0 360]
  where (lon <   0.0_r8) lon = lon + 360.0_r8
  where (lon > 360.0_r8) lon = lon - 360.0_r8
 
+! Sep 9: A patch is temporarily applied when the dimension of run-mask (=1,1) 
+!        is different from the DA_statefile.nc
+!        Here, I assume the X=1 and Y=1 when run-mask.nc is single site (x,y)=(1,1) 
+
  ngrid = 0
  do i = 1,nxi
     do j=1, nyi
-      if(run(i,j) > 0)then
+      if(run(i,j) > 0)then 
         ngrid = ngrid +1
         ix(ngrid) = i
         iy(ngrid) = j
@@ -903,6 +961,9 @@ subroutine get_grid_dims(ncid, ngrid)
 ! deallocate(run_int64)
  deallocate(ix)
  deallocate(iy)
+ deallocate(runlon) !patch
+ deallocate(runlat) !patch
+ deallocate(runtmp) !patch
 
 end subroutine get_grid_dims
 
@@ -920,7 +981,7 @@ integer                  :: i, j, k
 
 character(len=*), parameter :: routine = 'get_varwt_pft'
 
-! lai(Y, X, pft) ncdump = lai(pft, X, Y) in fortran
+! lai(pft, Y, X) ncdump = lai(X, Y, pft) in fortran
 
 
  allocate(var(dimlens(1),dimlens(2),dimlens(3)))
@@ -931,11 +992,11 @@ character(len=*), parameter :: routine = 'get_varwt_pft'
  total_var(:,:) = 0
 
  ! calculate variable weighting
- do i = 1, dimlens(2)
-    do j = 1, dimlens(3)
-       do k =1, dimlens(1) !PFT loop
-            if (var(k,i,j) > -999)then ! skip unused pfts
-               total_var(i,j) = total_var(i,j) + var(k,i,j)
+ do i = 1, dimlens(1)
+    do j = 1, dimlens(2)
+       do k =1, dimlens(3) !PFT loop
+            if (var(i,j,k) > -999)then ! skip unused pfts
+               total_var(i,j) = total_var(i,j) + var(i,j,k)
             endif
        enddo
     enddo
@@ -947,11 +1008,11 @@ character(len=*), parameter :: routine = 'get_varwt_pft'
  varwt_pft = 1.0
 
  ! calculate variable weighting
- do i = 1, dimlens(2)
-    do j = 1, dimlens(3)
-       do k =1, dimlens(1) !PFT loop
-            if (var(k,i,j) > -999)then ! skip unused pfts
-               varwt_pft(k,i,j)= var(k,i,j)/total_var(i,j)
+ do i = 1, dimlens(1)
+    do j = 1, dimlens(2)
+       do k =1, dimlens(3) !PFT loop
+            if (var(i,j,k) > -999)then ! skip unused pfts
+               varwt_pft(i,j,k)= var(i,j,k)/total_var(i,j)
             endif  
        enddo
     enddo
@@ -1657,19 +1718,21 @@ else
    varname = get_variable_name(dom_restart,varid)
 endif
 
-if(debug)then
-   write(*,*) '======= Debugging from [ compute_gridcell_value ] ===== '
-   write(*,*)'Working on "',trim(varname),'"'
-   write(*,*)'targetlon, lon, loc_lon is ',loc_lon
-   write(*,*)'targetlat, lat, loc_lat is ',loc_lat
-endif
-
 
 index1 = get_index_start(dom_restart, varid)
 indexN = get_index_end(dom_restart, varid)
 
 total      = 0.0_r8      ! temp storage for state vector
 total_frac = 0.0_r8      ! temp storage for area fraction
+
+if(debug)then
+   write(*,*) '======= Debugging from [ compute_gridcell_value ] ===== '
+   write(*,*)'Working on "',trim(varname),'"'
+   write(*,*)'targetlon, lon, loc_lon is ',loc_lon
+   write(*,*)'targetlat, lat, loc_lat is ',loc_lat
+   write(*,*)'index1 = ',index1
+   write(*,*)'indexN = ',indexN
+endif
 
 
 ELEMENTS : do indexi = index1, indexN
@@ -1679,9 +1742,12 @@ ELEMENTS : do indexi = index1, indexN
    if ( yindx(indexi) /= yi  ) cycle ELEMENTS
    if ( areafrac_pft(indexi) ==   0.0_r8  ) cycle ELEMENTS
 
+   write(*,*)'Working on (xi,yi)         : ',xindx(indexi), yindx(indexi)
+   write(*,*)'areafrac_pft (indexi)      : ',areafrac_pft(indexi)
+
    state = get_state(indexi, state_handle)
-!   write(*,*)'Working on index           : ',indexi
-!   write(*,*)'state(:) is             : ',state(:)
+   !write(*,*)'Working on index           : ',indexi
+   write(*,*)'state(:) is             : ',state(:)
 
 
    MEMBERS: do imem = 1, ens_size
@@ -1704,19 +1770,19 @@ ELEMENTS : do indexi = index1, indexN
 
    enddo MEMBERS
 
-!   if(debug)then
-!         write(*,*) '======= Debugging from ELEMENTS loops in [ compute_gridcell_value ] ===== '
-!         write(*,*)'Working on index           : ',indexi
-!         write(*,*)'total_frac(:) is           : ',total_frac(:)
+   if(debug)then
+          write(*,*) '======= Debugging from ELEMENTS loops in [ compute_gridcell_value ] ===== '
+          write(*,*)'Working on index           : ',indexi
+          write(*,*)'total_frac(:) is           : ',total_frac(:)          
           write(*,*)'total(:)                   : ',total(:)
-!    endif
+    endif
 
 
 enddo ELEMENTS
 
 do imem = 1,ens_size
    if (total_frac(imem) > 0.0_r8 .and. istatus(imem) == 0) then
-      interp_val(imem) = total(imem)
+      interp_val(imem) = total(imem)/total_frac(imem)
    else
       interp_val(imem) = MISSING_R8
       istatus(imem)    = 2
@@ -1750,6 +1816,8 @@ min_dist = 1.0E30  ! Initialize with a large number
       end if
     end do
   end do
+
+ write(*,*) " [Find_Closet_Indx] closest_x, closest_y = ",closest_x, closest_y
 
 end subroutine Find_Closet_Indx
 

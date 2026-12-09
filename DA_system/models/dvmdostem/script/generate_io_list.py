@@ -3,9 +3,9 @@ import os
 import shutil
 
 # Define output directory and ensemble size
-DARTDIR = '/home/cchang/DART/DA-TEM/DA_system/models/dvmdostem/work' # output directory
-BKGDDIR = 'exp02/bkgd'          # model ens bkgd directory
-ANALDIR = 'exp02/anal'          # model analysis ens directory
+DATADIR = '/home/cchang/dvmdostem-workflows/bonanzacreeklter_testbed' # output directory
+BKGDDIR = 'bkgd'          # model ens bkgd directory
+ANALDIR = 'anal'          # model analysis ens directory
 ensnum = 40
 infile = 'restart_input.txt'    # input file name list
 outfile = 'restart_output.txt'  # output file name list
@@ -33,13 +33,13 @@ with open(outfile, 'w') as f:
 print(f" file {outfile} has been generated!")
 
 
-# move to DARTDIR
-dest= f"{DARTDIR}/{infile}"
+# move to EXP directory
+dest= f"{DATADIR}/{infile}"
 shutil.move(infile, dest)
 
 print(f" file {infile} move to {dest}")
 
-dest= f"{DARTDIR}/{outfile}"
+dest= f"{DATADIR}/{outfile}"
 shutil.move(outfile, dest)
 
 print(f" file {outfile} move to {dest}")

@@ -18,6 +18,7 @@ programs=(
 filter
 model_mod_check
 perfect_model_obs
+perturb_single_instance
 )
 
 serial_programs=(
@@ -31,7 +32,9 @@ model_programs=(
 )
 
 model_serial_programs=(	
-tem_to_dart	
+tem_to_dart
+tem_to_dart_par
+dart_to_tem
 )
 
 # quickbuild arguments

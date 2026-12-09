@@ -45,6 +45,7 @@ integer :: nx        = -1  ! X
 integer :: ny        = -1  ! Y
 integer :: npft      = 10  ! number of pfts
 integer :: nlevsoi   = -1  ! Number of 'soil' layers
+integer ::   ntime   = 1   ! time dimension only for DA_statefile.nc
 
 integer :: pftpart   =  3
 integer :: snowlayer =  6  ! snow layer
@@ -54,12 +55,14 @@ integer ::    fronts = 10
 integer ::   prevten = 10
 integer :: prevtwelve = 12
 
-
 !--------------------------------------------------------------
 ! Global variables
 !---------------------------------------------------------------
  real(r8), allocatable,dimension(:,:,:)    :: leaf_C, stem_C, root_C
  real(r8), allocatable,dimension(:,:,:,:)  :: vegc
+
+ real(r8), allocatable,dimension(:,:,:)    :: leaf_N, stem_N, root_N
+ real(r8), allocatable,dimension(:,:,:,:)  :: vegn
 
  character(len=6) :: str
  integer :: n, i, j, k, iunit, io
@@ -71,7 +74,7 @@ integer :: prevtwelve = 12
  !-------------------------------------------
  logical :: debug     = .true.
  logical :: add_time  = .false.
- character(len=256) :: nc_input ='restart-eq.nc'         ! input netcdf file name
+ character(len=256) :: nc_input =''                      ! input netcdf file name
  character(len=256) :: nc_output = 'model_bkgd.nc'       ! output netcdf file name
  integer            :: input_date
  type(time_type)    :: dart_date
@@ -92,14 +95,35 @@ integer :: prevtwelve = 12
 
  if(debug)then
    print*,'infile = ',nc_input
-   print*,'npft = ',npft
  endif
 
+!----------------------------------------------------
+! Define dimension and allocate arrays
+!----------------------------------------------------
+ call define_dimension(nc_input)
+ 
+ if(debug)then
+    write(*,*)"Dimension (nx, ny, npft, pftpart) = ",nx, ny, npft, pftpart
+ endif
+
+! for carbon
+ allocate(vegc(nx, ny, npft, pftpart))
+ allocate(leaf_C(nx, ny, npft))
+ allocate(stem_C(nx, ny, npft))
+ allocate(root_C(nx, ny, npft))
+
+ ! for nitrogen
+ allocate(vegn(nx, ny, npft, pftpart))
+ allocate(leaf_N(nx, ny, npft))
+ allocate(stem_N(nx, ny, npft))
+ allocate(root_N(nx, ny, npft))
+
 !-----------------------------------------------------
-! allocate arrays
+! read and split veg C and N 
 !----------------------------------------------------
  
- call read_restart_vegc(nc_input,'vegc',vegc,leaf_C, stem_C, root_C)
+ call read_restart_vegc(nc_input,'TEM_VEGC',vegc,leaf_C, stem_C, root_C)
+ call read_restart_vegc(nc_input,'TEM_STRN',vegn,leaf_N, stem_N, root_N)
 
 !---------------------------------------------------
 ! output as netcdf file
@@ -107,6 +131,10 @@ integer :: prevtwelve = 12
  call add_variable_to_nc(trim(nc_output),'leaf_C', leaf_C)
  call add_variable_to_nc(trim(nc_output),'stem_C', stem_C)
  call add_variable_to_nc(trim(nc_output),'root_C', root_C)
+
+ call add_variable_to_nc(trim(nc_output),'leaf_N', leaf_N)
+ call add_variable_to_nc(trim(nc_output),'stem_N', stem_N)
+ call add_variable_to_nc(trim(nc_output),'root_N', root_N)
 
  ! Notes for future work: pararell computing output at rank=0
  write(*,*) "Output netcdf file : ",trim(nc_output)
@@ -126,6 +154,9 @@ integer :: prevtwelve = 12
 !---------------------------------------------------
 deallocate(vegc)
 deallocate(leaf_C, stem_C, root_C)
+deallocate(vegn)
+deallocate(leaf_N, stem_N, root_N)
+
 
  
  call finalize_utilities('tem_to_dart')
@@ -135,21 +166,51 @@ deallocate(leaf_C, stem_C, root_C)
 
 contains
 
+subroutine define_dimension(ncfile)
+!===========================================================
+! Define dimension (nx, ny, npft, npftpart) for variables
+!===========================================================
+character(len=*), intent(in)       :: ncfile        ! model transition var file name
 
-subroutine read_restart_vegc(ncfile,varname, vegc, leaf_C, stem_C, root_C)
+logical, parameter :: debug = .true.
+integer :: ncid
+character(len=*), parameter :: routine = 'define_dimension'
+
+! open model nc file
+ ncid = nc_open_file_readonly(trim(ncfile), routine)
+
+! get dimension names & lengths
+ nx = nc_get_dimension_size(ncid,'x',routine)
+ ny = nc_get_dimension_size(ncid,'y',routine)
+ npft = nc_get_dimension_size(ncid,'pft',routine)
+ pftpart = nc_get_dimension_size(ncid,'pftpart',routine)
+
+
+ if(debug)then
+    write(*,*)"Debugging from define_dimension"
+    write(*,*)"Dimension (nx, ny, npft) = ",nx, ny, npft, pftpart
+ endif
+
+call nc_close_file(ncid)
+
+end subroutine define_dimension
+
+
+subroutine read_restart_vegc(ncfile,varname, veg, leaf, stem, root)
 !================================================================
-! read and extract model restart VEGC for the DA timestep
+! read and extract model restart VEGC(N) for the DA timestep
 ! return selected data and date time
-! split VEGC into leaf_C, stem_C, and root_C 
+! split VEGC(N) into leaf_C(N), stem_C(N), and root_C(N) 
 !================================================================
  character(len=*), intent(in)     :: ncfile        ! model transition var file name
  character(len=*), intent(in)     :: varname       ! var name 
- real(r8), allocatable, intent(out) :: vegc(:,:,:,:)
- real(r8), allocatable, intent(out) :: leaf_C(:,:,:) 
- real(r8), allocatable, intent(out) :: stem_C(:,:,:)
- real(r8), allocatable, intent(out) :: root_C(:,:,:)
+ real(r8), intent(out)            :: veg(nx, ny, npft, pftpart)
+ real(r8), intent(out)            :: leaf(nx, ny, npft) 
+ real(r8), intent(out)            :: stem(nx, ny, npft)
+ real(r8), intent(out)            :: root(nx, ny, npft)
 
- integer :: ncid
+ integer :: ncid, retval, varid
+ integer, dimension(4) :: start, count
  character(len=*), parameter :: routine = 'read_restart_vegc'
  logical, parameter :: debug = .true.
 
@@ -158,30 +219,32 @@ subroutine read_restart_vegc(ncfile,varname, vegc, leaf_C, stem_C, root_C)
 ! open model nc file
  ncid = nc_open_file_readonly(trim(ncfile), routine)
 
-! get dimension names & lengths
- nx = nc_get_dimension_size(ncid,'X',routine)
- ny = nc_get_dimension_size(ncid,'Y',routine)
- npft = nc_get_dimension_size(ncid,'pft',routine)
- pftpart = nc_get_dimension_size(ncid,'pftpart',routine)
+ ! In DA_statefile, VEGC is a 5 dimensional variable, which exceed the 
+ ! 4d limit of DART module nc_get_variable
+ !call nc_get_variable(ncid, trim(varname), vegc, routine)
 
-! read vegc
- allocate(vegc(npft, pftpart, nx, ny))
- allocate(leaf_C(npft, nx, ny))
- allocate(stem_C(npft, nx, ny))
- allocate(root_C(npft, nx, ny))
+ ! Define the starting point (start array) and the count (number of elements) for each dimension
+ start = (/ 1, 1, 1, 1/)  ! Start reading at the beginning for all dimensions
+ count = (/ nx, ny, npft, pftpart/)
+ 
+ retval = nf90_inq_varid(ncid, trim(varname), varid)
+ if (retval /= nf90_noerr) call handle_error(retval)
 
- call nc_get_variable(ncid, trim(varname), vegc, routine)
+ retval = nf90_get_var(ncid, varid, veg, start = start, count = count)
+ if (retval /= nf90_noerr) call handle_error(retval)
 
- leaf_C = vegc(:,1,:,:)
- stem_C = vegc(:,2,:,:)
- root_C = vegc(:,3,:,:)
+
+ leaf = veg(:,:,:,1)
+ stem = veg(:,:,:,2)
+ root = veg(:,:,:,3)
 
  if(debug)then
    write(*,*)"Debugging from ",routine  
-   write(*,*)"vegc(1,1,1,1) = ",vegc(1,1,2,1)
-   write(*,*)"leaf_C(1,1,1) = ",leaf_C(1,2,1)
-   write(*,*)"vegc(1,2,1,1) = ",vegc(1,2,2,1)
-   write(*,*)"stem_C(1,1,1) =",stem_C(1,2,1)    
+   write(*,*)"Reading variable: ",trim(varname)
+   write(*,*)"veg for leaf = ",veg(1,1,2,1)
+   write(*,*)"leaf  = ",leaf(1,1,2)
+   write(*,*)"veg for stem  = ",veg(1,1,2,2)
+   write(*,*)"stem  =",stem(1,1,2)    
  endif
 
 call nc_close_file(ncid)
@@ -256,12 +319,16 @@ subroutine add_variable_to_nc(ncfile,varname, var)
 
 character(len=*), intent(in) :: ncfile
 character(len=*), intent(in) :: varname
-real(r8), intent(in)         :: var(npft, nx, ny)
+real(r8), intent(in)         :: var(nx, ny, npft)
 
 ! local variables
-integer   :: ncid, varid, dimid_x, dimid_y, dimid_pft, retval
+integer   :: dimid_x, dimid_y, dimid_pft, dimid_time
+integer   :: ncid, varid, retval
+!integer   :: dimids(4)
 integer   :: dimids(3)
 real(r8)  :: FillValue
+!real(r8)  :: vartmp(nx, ny, npft) ! Oct 3 CCC
+
 
 ! Attribute for the new variable
 !character(len=*) :: attr_name = 'units'
@@ -276,13 +343,13 @@ if (retval /= NF90_NOERR) then
 endif
 
 ! Get the existing dimensions
-retval = nf90_inq_dimid(ncid, 'X', dimid_x)
+retval = nf90_inq_dimid(ncid, 'x', dimid_x)
 if (retval /= NF90_NOERR) then
     print *, 'Error getting dimension x'
     call handle_error(retval)
 endif
 
-retval = nf90_inq_dimid(ncid, 'Y', dimid_y)
+retval = nf90_inq_dimid(ncid, 'y', dimid_y)
 if (retval /= NF90_NOERR) then
     print *, 'Error getting dimension y'
     call handle_error(retval)
@@ -294,13 +361,20 @@ if (retval /= NF90_NOERR) then
     call handle_error(retval)
 endif
 
-call nc_get_attribute_from_variable(ncid,'vegc','_FillValue',FillValue)
+!retval = nf90_inq_dimid(ncid, 'time', dimid_time)
+!if (retval /= NF90_NOERR) then
+!    print *, 'Error getting dimension pft'
+!    call handle_error(retval)
+!endif
+
+call nc_get_attribute_from_variable(ncid,'TEM_VEGC','_FillValue',FillValue)
 
 
 ! Define the new variable
 retval = nf90_redef(ncid)
 if (retval /= NF90_NOERR) call handle_error(retval)
-dimids = (/dimid_pft, dimid_x, dimid_y/)
+!dimids = (/dimid_x, dimid_y, dimid_pft, dimid_time/)
+dimids = (/dimid_x, dimid_y, dimid_pft/)  ! Oct 3 CCC
 retval = nf90_def_var(ncid, trim(varname), NF90_DOUBLE, dimids, varid)
 if (retval /= NF90_NOERR) then
     print *, 'Error defining variable :',trim(varname)
@@ -325,7 +399,9 @@ call nc_end_define_mode(ncid)
 
 
 ! Write data to the new variable
+!vartmp = var(:,:,:,1)
 call nc_put_variable(ncid, trim(varname), var)
+!call nc_put_variable(ncid, trim(varname), vartmp) ! Oct 3 CCC
 !retval = nf90_put_var(ncid, varid, var)
 !if (retval /= NF90_NOERR) then
 !     print *, 'Error writing variable :', trim(varname)

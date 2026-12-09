@@ -137,7 +137,7 @@ NETCDF=/usr
 INCS = -I$(NETCDF)/include
 #LIBS = -L$(NETCDF)/lib -lnetcdff -lnetcdf
 LIBS = -L/usr/lib/x86_64-linux-gnu/ -lnetcdff -lnetcdf  #CCC
-FFLAGS  = -O2 -ffree-line-length-none $(INCS)
+FFLAGS  = -O2 -ffree-line-length-none -g $(INCS)
 LDFLAGS = $(FFLAGS) $(LIBS)
 
 # FFLAGS = -g -Wuninitialized -Wunused -ffree-line-length-none -fbounds-check \

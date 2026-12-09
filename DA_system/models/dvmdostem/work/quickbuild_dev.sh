@@ -10,7 +10,7 @@ export DART=$(git rev-parse --show-toplevel)/DA_system
 source "$DART"/build_templates/buildfunctions.sh
 
 MODEL=dvmdostem
-LOCATION=threed
+LOCATION=threed_sphere
 
 
 programs=(
@@ -25,7 +25,9 @@ model_programs=(
 )
 
 model_serial_programs=(
-tem_to_dart	
+dart_to_tem
+tem_to_dart
+tem_to_dart_par
 )
 
 # quickbuild arguments
