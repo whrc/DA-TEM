@@ -1,6 +1,7 @@
 ! DART software - Copyright UCAR. This open source software is provided
 ! by UCAR, "as is", without charge, subject to all terms of use at
 ! http://www.image.ucar.edu/DAReS/DART/DART_download
+! Modified for DA-TEM by Chu-Chun Chang: compute TEM above-ground biomass from leaf and stem carbon.
 
 ! The obs_def_land_mod.f90 is intended to provide the forward operators
 ! necessary to convert land surface states to the expected values of the

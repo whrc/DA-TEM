@@ -1,6 +1,7 @@
 ! DART software - Copyright UCAR. This open source software is provided
 ! by UCAR, "as is", without charge, subject to all terms of use at
 ! http://www.image.ucar.edu/DAReS/DART/DART_download
+! Modified in DA-TEM: the default adv_1step returns without advancing the model.
 
 module default_model_mod
 

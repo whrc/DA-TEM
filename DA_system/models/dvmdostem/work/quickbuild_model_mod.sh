@@ -3,6 +3,7 @@
 # DART software - Copyright UCAR. This open source software is provided
 # by UCAR, "as is", without charge, subject to all terms of use at
 # http://www.image.ucar.edu/DAReS/DART/DART_download
+# Modified for DA-TEM: build TEM converters alongside DART model-check and filter programs.
 
 main() {
 

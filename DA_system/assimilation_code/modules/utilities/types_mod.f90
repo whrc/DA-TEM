@@ -1,6 +1,7 @@
 ! DART software - Copyright UCAR. This open source software is provided
 ! by UCAR, "as is", without charge, subject to all terms of use at
 ! http://www.image.ucar.edu/DAReS/DART/DART_download
+! Modified for DA-TEM by Chu-Chun Chang: use TEM missing-value constants.
 
 !> Should only have fortran "kinds" - number of bytes/precision - for
 !> integer, real, etc.  the constants should go into their own module, 
