@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="312" viewBox="0 0 820 312" role="img" aria-labelledby="title description">
+  <title id="title">One DA-TEM assimilation cycle</title>
+  <desc id="description">DVM-DOS-TEM pauses its ensemble at an observation date. tem_to_dart converts each forecast for DART. The filter combines the forecasts with observations for that date. dart_to_tem converts the analyses back to TEM states; each member resumes from its own updated DA_statefile.nc.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#435365"/>
+    </marker>
+    <style>
+      text { font-family: "DejaVu Sans", Arial, sans-serif; fill: #192f40; }
+      .title { font-size: 23px; font-weight: bold; }
+      .label { font-size: 16px; font-weight: bold; }
+      .detail { font-size: 15px; }
+      .program { font: 14px "DejaVu Sans Mono", monospace; fill: #435365; }
+      .flow { fill: none; stroke: #435365; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="818" height="310" rx="14" fill="#fff" stroke="#d4dee2"/>
+
+  <text x="26" y="46" class="title">One assimilation cycle</text>
+  <text x="26" y="71" class="detail">Repeat at each scheduled observation date.</text>
+
+  <rect x="497" y="18" width="298" height="62" rx="8" fill="#f3f5f7" stroke="#a9b5bc"/>
+  <g text-anchor="middle">
+    <text x="646" y="43" class="label">Observations for this date</text>
+    <text x="646" y="65" class="detail">e.g., leaf area index and biomass</text>
+  </g>
+  <path class="flow" d="M675 81v30"/>
+
+  <rect x="25" y="115" width="233" height="138" rx="9" fill="#eaf5ee" stroke="#81ab91"/>
+  <text x="43" y="152" class="title">DVM-DOS-TEM</text>
+  <text x="43" y="185" class="detail">Each ensemble member</text>
+  <text x="43" y="208" class="detail">forecasts the ecosystem,</text>
+  <text x="43" y="231" class="detail">then pauses.</text>
+
+  <rect x="552" y="115" width="243" height="138" rx="9" fill="#eaf2f8" stroke="#87a9c2"/>
+  <text x="570" y="152" class="title">DART filter</text>
+  <text x="570" y="185" class="detail">Combines the forecasts</text>
+  <text x="570" y="208" class="detail">with observations to update</text>
+  <text x="570" y="231" class="detail">each member’s state.</text>
+
+  <g text-anchor="middle">
+    <text x="405" y="129" class="label">Forecasts (background)</text>
+    <path class="flow" d="M258 144H548"/>
+    <text x="405" y="166" class="program">tem_to_dart</text>
+
+    <text x="405" y="208" class="label">Updated states (analysis)</text>
+    <path class="flow" d="M552 222H262"/>
+    <text x="405" y="244" class="program">dart_to_tem</text>
+  </g>
+
+  <path class="flow" d="M142 253v27h26"/>
+  <text x="180" y="286" class="detail">Each member resumes from its updated <tspan class="program">DA_statefile.nc</tspan>.</text>
+</svg>

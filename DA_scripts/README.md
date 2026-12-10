@@ -2,6 +2,8 @@
 
 These scripts run DVM-DOS-TEM ensemble members through a sequence of observation dates. At each date, the models pause. DART combines their forecasts (the **background**) with observations to estimate updated states (the **analysis**). DA-TEM writes one updated state file per member, then resumes the models. See the [model interface and converters](../DA_system/README.md) for what is exchanged.
 
+![TEM forecasts pass through tem_to_dart to the DART filter. Observations enter the filter, and dart_to_tem returns the analysis to each ensemble member before it resumes.](../docs/da-cycle.svg)
+
 The checked-in [driver](run_ensemble_pipe.py) is configured for **CA Aspen, 40 members, community type 65, and 109 annual July cycles (1902–2010)**. Those are driver settings, not defaults shared by all scripts. Most paths, dates, and ensemble sizes are constants near the top of the individual files, not command-line options.
 
 ## 1. Prepare the experiment
